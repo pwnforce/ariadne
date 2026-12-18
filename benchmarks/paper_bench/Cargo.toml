@@ -1,0 +1,39 @@
+[package]
+name = "openvm-paper-bench"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Multi-mode (host / execute / prove) benchmarking harness for OpenVM guest programs with paper-quality metrics."
+
+[dependencies]
+openvm-benchmarks-utils.workspace = true
+openvm-circuit.workspace = true
+openvm-rv32im-circuit.workspace = true
+openvm-sdk.workspace = true
+openvm-stark-sdk.workspace = true
+openvm-stark-backend.workspace = true
+openvm-transpiler.workspace = true
+openvm-native-circuit.workspace = true
+openvm-native-compiler.workspace = true
+
+clap = { workspace = true, features = ["derive"] }
+eyre.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+bitcode.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+libc = "0.2"
+
+[features]
+default = ["parallel", "jemalloc"]
+parallel = ["openvm-sdk/parallel"]
+jemalloc = ["openvm-sdk/jemalloc"]
+mimalloc = ["openvm-sdk/mimalloc"]
+
+[[bin]]
+name = "paper-bench"
+path = "src/main.rs"

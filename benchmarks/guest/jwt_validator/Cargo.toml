@@ -1,0 +1,14 @@
+[package]
+name = "openvm-jwt-validator-program"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+openvm = { workspace = true, features = ["std"] }
+
+rsa = { version = "0.9", default-features = false, features = ["std", "sha2"] }
+sha2 = { version = "0.10", default-features = false }
+base64 = { version = "0.22", default-features = false, features = ["std"] }
+
+[features]
+default = []

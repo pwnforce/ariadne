@@ -1,0 +1,20 @@
+[package]
+name = "openvm-ecdsa-k256-program"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+openvm = { workspace = true, features = ["std"] }
+openvm-algebra-guest.workspace = true
+openvm-ecc-guest.workspace = true
+openvm-k256.workspace = true
+openvm-sha2.workspace = true
+
+ecdsa = { version = "0.16.9", default-features = false }
+hex-literal = "0.4"
+
+[target.'cfg(not(target_os = "zkvm"))'.dependencies]
+libsecp256k1 = { version = "0.7.2", default-features = false, features = ["static-context"] }
+
+[features]
+default = []

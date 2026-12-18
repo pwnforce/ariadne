@@ -1,0 +1,15 @@
+[package]
+name = "openvm-smartcore-ml-program"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+openvm = { workspace = true, features = ["std"] }
+openvm-sha2.workspace = true
+
+smartcore = { git = "https://github.com/smartcorelib/smartcore.git", rev = "4bd3cadd50ed988c45c239f5264c3e2c2af0a690", features = ["serde"] }
+rmp-serde = { version = "1.3", default-features = false }
+serde = { version = "1", features = ["derive"], default-features = false }
+
+[features]
+default = []
